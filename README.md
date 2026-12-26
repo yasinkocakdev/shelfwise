@@ -1,3 +1,5 @@
+<img src="docs/cover.png" alt="Shelfwise: nine different book spines that spell the name, on a shelf with a brass plate" width="100%">
+
 # Shelfwise
 
 **Your library, always in order.** A responsive website for a small community library: browse the books, look at one book, explore the categories and fill in a borrowing form. Built with HTML5, CSS and Bootstrap 5.

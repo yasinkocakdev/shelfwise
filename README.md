@@ -4,6 +4,8 @@
 
 **Your library, always in order.** A responsive website for a small community library: browse the books, look at one book, explore the categories and fill in a borrowing form. Built with HTML5, CSS and Bootstrap 5.
 
+**Live site:** https://shelfwise.yasinkocakdev.workers.dev
+
 ![Shelfwise home page on desktop](docs/screenshots/home-desktop.png)
 
 **Status:** the static site is finished. The next stage moves it to ASP.NET Core MVC with a real database. The library, its address and its members are fictional.

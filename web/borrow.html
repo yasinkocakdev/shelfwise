@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Request a book from Shelfwise. Fill in the form and pick up your book at the desk.">
+    <title>Borrow a book | Shelfwise</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <!-- Bootstrap ve ikonlar yerel dosyadan (internet linki yok) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+    <!-- bizim stil dosyamız en sonda: Bootstrap'ı ezebilsin -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR (ortak parça, ileride _Layout.cshtml) =====
+         navbar-expand-lg: büyük ekranda yan yana, telefonda hamburger menü -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-shelf sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+            <!-- hamburger butonu: Bootstrap 5'te data-bs-* (kitapta data-*) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <!-- ms-auto: menüyü sağa yasla (kitapta ml-auto) -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="books.html">Books</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="borrow.html">Borrow</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ===== SAYFA BAŞLIĞI ===== -->
+        <section class="page-header">
+            <div class="container">
+                <h1>Borrow a book</h1>
+                <p class="lead mb-0">Fill in the form and pick up your book at the desk.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <!-- grid: telefonda form ve yan panel alt alta, lg ve üstünde 8 + 4 sütun -->
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <!-- ASP.NET aşamasında method=post ve controller'a gidecek.
+                                     method=dialog: form doğrulanır ama sayfa değişmez, hiçbir şey gönderilmez.
+                                     (method=get yazılsaydı isim ve e-posta adres çubuğunda görünürdü.)
+                                     Şimdilik JS ve sunucu yok; yalnızca HTML5 doğrulaması çalışır
+                                     (required, type, minlength).
+                                     Kitaptaki "form-group" Bootstrap 5'te yok: satır aralığı için mb-3 / row g-3 -->
+                                <form method="dialog">
+                                    <div class="row g-3 mb-3">
+                                        <!-- col-md-6: telefonda alt alta, md ve üstünde yan yana -->
+                                        <div class="col-md-6">
+                                            <label for="firstName" class="form-label">First name</label>
+                                            <input type="text" class="form-control" id="firstName" name="firstName"
+                                                   autocomplete="given-name" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="lastName" class="form-label">Last name</label>
+                                            <input type="text" class="form-control" id="lastName" name="lastName"
+                                                   autocomplete="family-name" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" name="email"
+                                               autocomplete="email" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Phone</label>
+                                        <input type="tel" class="form-control" id="phone" name="phone"
+                                               autocomplete="tel" placeholder="+90 5xx xxx xx xx" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="cardNumber" class="form-label">Library card number (optional)</label>
+                                        <input type="text" class="form-control" id="cardNumber" name="cardNumber"
+                                               autocomplete="off" aria-describedby="cardHelp">
+                                        <div id="cardHelp" class="form-text">Leave empty if you are a new member.</div>
+                                    </div>
+
+                                    <!-- required select: ilk option'ın value'su boş olmalı, yoksa doğrulama çalışmaz -->
+                                    <div class="mb-3">
+                                        <label for="book" class="form-label">Book</label>
+                                        <select class="form-select" id="book" name="book" required>
+                                            <option value="" selected>Choose a book…</option>
+                                            <option value="pride-and-prejudice">Pride and Prejudice – Jane Austen</option>
+                                            <option value="jane-eyre" disabled>Jane Eyre – Charlotte Brontë (on loan)</option>
+                                            <option value="moby-dick">Moby-Dick – Herman Melville</option>
+                                            <option value="treasure-island">Treasure Island – Robert Louis Stevenson</option>
+                                            <option value="time-machine">The Time Machine – H. G. Wells</option>
+                                            <option value="war-of-the-worlds" disabled>The War of the Worlds – H. G. Wells (on loan)</option>
+                                            <option value="sherlock-holmes">The Adventures of Sherlock Holmes – Arthur Conan Doyle</option>
+                                            <option value="hound-of-baskervilles">The Hound of the Baskervilles – Arthur Conan Doyle</option>
+                                            <option value="frankenstein">Frankenstein – Mary Shelley</option>
+                                            <option value="dracula">Dracula – Bram Stoker</option>
+                                            <option value="crime-and-punishment" disabled>Crime and Punishment – Fyodor Dostoevsky (on loan)</option>
+                                            <option value="don-quixote">Don Quixote – Miguel de Cervantes</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="pickupDate" class="form-label">Pickup date</label>
+                                        <input type="date" class="form-control" id="pickupDate" name="pickupDate" required>
+                                    </div>
+
+                                    <!-- radio grubu: aynı name = tek seçim. fieldset + legend ile gruplanır -->
+                                    <fieldset class="mb-3">
+                                        <legend class="form-label fs-6">Loan period</legend>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="loanPeriod" id="loan7" value="7">
+                                            <label class="form-check-label" for="loan7">7 days</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="loanPeriod" id="loan14" value="14" checked>
+                                            <label class="form-check-label" for="loan14">14 days</label>
+                                        </div>
+                                    </fieldset>
+
+                                    <div class="mb-3">
+                                        <label for="notes" class="form-label">Notes (optional)</label>
+                                        <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                                    </div>
+
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" id="agree" name="agree" value="yes" required>
+                                        <label class="form-check-label" for="agree">I agree to the borrowing rules</label>
+                                    </div>
+
+                                    <!-- submit: gönderir, reset: formu temizler -->
+                                    <button type="submit" class="btn btn-brass btn-lg me-2 mb-2"><i class="bi bi-send"></i> Send request</button>
+                                    <button type="reset" class="btn btn-outline-primary mb-2">Reset</button>
+                                    <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle"></i> This is a demo: the form checks your answers but sends nothing.</p>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== YAN PANEL ===== -->
+                    <div class="col-lg-4">
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-body">
+                                <h2 class="h5 card-title">How it works</h2>
+                                <!-- list-group-numbered: Bootstrap otomatik 1, 2, 3 numaralar -->
+                                <ol class="list-group list-group-numbered list-group-flush">
+                                    <li class="list-group-item">Choose a book</li>
+                                    <li class="list-group-item">Send the form</li>
+                                    <li class="list-group-item">Pick it up within 2 days</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="card border-0 shadow-sm mb-4">
+                            <div class="card-body">
+                                <h2 class="h5 card-title">Borrowing rules</h2>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="mb-2"><i class="bi bi-book text-brass"></i> Up to 3 books at a time</li>
+                                    <li class="mb-2"><i class="bi bi-calendar-check text-brass"></i> 14 days per loan</li>
+                                    <li><i class="bi bi-arrow-repeat text-brass"></i> Can be renewed once</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <p class="small text-muted mb-0"><i class="bi bi-question-circle"></i> Need help?
+                            <a href="contact.html">Contact us</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (ortak parça, ileride _Layout.cshtml) =====
+         3 sütun: telefonda alt alta, md ve üstünde yan yana -->
+    <footer class="site-footer pt-5 pb-3 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a class="h4 text-white" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+                    <p class="mt-2 mb-0">Your library, always in order. A small community library for curious readers.</p>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <h2 class="h6 text-white text-uppercase">Pages</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="borrow.html">Borrow</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                    <h2 class="h6 text-white text-uppercase">Visit us</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="bi bi-geo-alt"></i> 12 Library Street, Istanbul</li>
+                        <li><i class="bi bi-clock"></i> Mon–Sat, 09:00–19:00</li>
+                        <li><i class="bi bi-envelope"></i> <a href="mailto:hello@shelfwise.example">hello@shelfwise.example</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="small text-center mb-0">&copy; 2026 Shelfwise · Demo site. The library, its address and its members are fictional.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS: yalnızca hamburger menü vb. için (kendi JS'imiz yok) -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,2 +1,8 @@
 .DS_Store
 .idea/
+
+# Private notes and the copyrighted textbook stay on my computer
+CLAUDE.md
+PROGRESS.md
+docs/kitap.pdf
+docs/sunum-notlari.md

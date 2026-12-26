@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse all twelve books in the Shelfwise collection and see which ones are available to borrow.">
+    <title>Books | Shelfwise</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <!-- Bootstrap ve ikonlar yerel dosyadan (internet linki yok) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+    <!-- bizim stil dosyamız en sonda: Bootstrap'ı ezebilsin -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR (ortak parça, ileride _Layout.cshtml) =====
+         navbar-expand-lg: büyük ekranda yan yana, telefonda hamburger menü -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-shelf sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+            <!-- hamburger butonu: Bootstrap 5'te data-bs-* (kitapta data-*) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <!-- ms-auto: menüyü sağa yasla (kitapta ml-auto) -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="books.html">Books</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="borrow.html">Borrow</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Our books</h1>
+                <p class="lead mb-0">Twelve timeless classics, ready to borrow.</p>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <!-- kategori kısayolları: pill butonlar, dar ekranda alt satıra sarar (flex-wrap) -->
+                <div class="d-flex flex-wrap gap-2 mb-4">
+                    <a href="books.html" class="btn btn-primary btn-sm rounded-pill"><i class="bi bi-collection"></i> All books</a>
+                    <a href="categories.html#romance" class="btn btn-outline-primary btn-sm rounded-pill"><i class="bi bi-heart"></i> Romance</a>
+                    <a href="categories.html#adventure" class="btn btn-outline-primary btn-sm rounded-pill"><i class="bi bi-compass"></i> Adventure</a>
+                    <a href="categories.html#science-fiction" class="btn btn-outline-primary btn-sm rounded-pill"><i class="bi bi-rocket-takeoff"></i> Science Fiction</a>
+                    <a href="categories.html#mystery" class="btn btn-outline-primary btn-sm rounded-pill"><i class="bi bi-search"></i> Mystery</a>
+                    <a href="categories.html#gothic-horror" class="btn btn-outline-primary btn-sm rounded-pill"><i class="bi bi-moon-stars"></i> Gothic &amp; Horror</a>
+                    <a href="categories.html#world-classics" class="btn btn-outline-primary btn-sm rounded-pill"><i class="bi bi-globe-americas"></i> World Classics</a>
+                </div>
+
+                <!-- bilgi kutusu: Bootstrap alert bileşeni -->
+                <div class="alert bg-shelf-soft border-0 mb-4" role="alert">
+                    <i class="bi bi-info-circle"></i> Members can borrow up to 3 books for 14 days.
+                    <a href="borrow.html" class="alert-link">Borrow a book</a>
+                </div>
+
+                <!-- grid: telefonda 2, tablette 3, masaüstünde 4 sütun
+                     Not: şimdilik tek detay sayfası var (book-detail.html). ASP.NET aşamasında
+                     her kitap kendi detayına gidecek (Books/Details/id). -->
+                <!-- görünmez başlık: h1 -> h3 atlamasın (erişilebilirlik) -->
+                <h2 class="visually-hidden">All books</h2>
+                <div class="row g-4">
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-pride-and-prejudice.svg" class="card-img-top" alt="Book cover of Pride and Prejudice by Jane Austen">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Romance</span>
+                                        <span class="badge text-bg-success">Available</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">Pride and Prejudice</h3>
+                                <p class="card-text small text-muted">Jane Austen · 1813</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-jane-eyre.svg" class="card-img-top" alt="Book cover of Jane Eyre by Charlotte Brontë">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Romance</span>
+                                        <span class="badge text-bg-secondary">On loan</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">Jane Eyre</h3>
+                                <p class="card-text small text-muted">Charlotte Brontë · 1847</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-moby-dick.svg" class="card-img-top" alt="Book cover of Moby-Dick by Herman Melville">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Adventure</span>
+                                        <span class="badge text-bg-success">Available</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">Moby-Dick</h3>
+                                <p class="card-text small text-muted">Herman Melville · 1851</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-treasure-island.svg" class="card-img-top" alt="Book cover of Treasure Island by Robert Louis Stevenson">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Adventure</span>
+                                        <span class="badge text-bg-success">Available</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">Treasure Island</h3>
+                                <p class="card-text small text-muted">Robert Louis Stevenson · 1883</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-time-machine.svg" class="card-img-top" alt="Book cover of The Time Machine by H. G. Wells">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Science Fiction</span>
+                                        <span class="badge text-bg-success">Available</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">The Time Machine</h3>
+                                <p class="card-text small text-muted">H. G. Wells · 1895</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-war-of-the-worlds.svg" class="card-img-top" alt="Book cover of The War of the Worlds by H. G. Wells">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Science Fiction</span>
+                                        <span class="badge text-bg-secondary">On loan</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">The War of the Worlds</h3>
+                                <p class="card-text small text-muted">H. G. Wells · 1898</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-sherlock-holmes.svg" class="card-img-top" alt="Book cover of The Adventures of Sherlock Holmes by Arthur Conan Doyle">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Mystery</span>
+                                        <span class="badge text-bg-success">Available</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">The Adventures of Sherlock Holmes</h3>
+                                <p class="card-text small text-muted">Arthur Conan Doyle · 1892</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-hound-of-baskervilles.svg" class="card-img-top" alt="Book cover of The Hound of the Baskervilles by Arthur Conan Doyle">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Mystery</span>
+                                        <span class="badge text-bg-success">Available</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">The Hound of the Baskervilles</h3>
+                                <p class="card-text small text-muted">Arthur Conan Doyle · 1902</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-frankenstein.svg" class="card-img-top" alt="Book cover of Frankenstein by Mary Shelley">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Gothic &amp; Horror</span>
+                                        <span class="badge text-bg-success">Available</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">Frankenstein</h3>
+                                <p class="card-text small text-muted">Mary Shelley · 1818</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-dracula.svg" class="card-img-top" alt="Book cover of Dracula by Bram Stoker">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">Gothic &amp; Horror</span>
+                                        <span class="badge text-bg-success">Available</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">Dracula</h3>
+                                <p class="card-text small text-muted">Bram Stoker · 1897</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-crime-and-punishment.svg" class="card-img-top" alt="Book cover of Crime and Punishment by Fyodor Dostoevsky">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">World Classics</span>
+                                        <span class="badge text-bg-secondary">On loan</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">Crime and Punishment</h3>
+                                <p class="card-text small text-muted">Fyodor Dostoevsky · 1866</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-don-quixote.svg" class="card-img-top" alt="Book cover of Don Quixote by Miguel de Cervantes">
+                            <div class="card-body">
+                                <div class="d-flex flex-wrap gap-1">
+                                        <span class="badge bg-shelf-soft">World Classics</span>
+                                        <span class="badge text-bg-success">Available</span>
+                                    </div>
+                                <h3 class="h6 card-title mt-2">Don Quixote</h3>
+                                <p class="card-text small text-muted">Miguel de Cervantes · 1605</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (ortak parça, ileride _Layout.cshtml) =====
+         3 sütun: telefonda alt alta, md ve üstünde yan yana -->
+    <footer class="site-footer pt-5 pb-3 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a class="h4 text-white" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+                    <p class="mt-2 mb-0">Your library, always in order. A small community library for curious readers.</p>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <h2 class="h6 text-white text-uppercase">Pages</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="borrow.html">Borrow</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                    <h2 class="h6 text-white text-uppercase">Visit us</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="bi bi-geo-alt"></i> 12 Library Street, Istanbul</li>
+                        <li><i class="bi bi-clock"></i> Mon–Sat, 09:00–19:00</li>
+                        <li><i class="bi bi-envelope"></i> <a href="mailto:hello@shelfwise.example">hello@shelfwise.example</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="small text-center mb-0">&copy; 2026 Shelfwise · Demo site. The library, its address and its members are fictional.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS: yalnızca hamburger menü vb. için (kendi JS'imiz yok) -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

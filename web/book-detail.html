@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Frankenstein by Mary Shelley: details, shelf code and availability at the Shelfwise library.">
+    <title>Frankenstein | Shelfwise</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <!-- Bootstrap ve ikonlar yerel dosyadan (internet linki yok) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+    <!-- bizim stil dosyamız en sonda: Bootstrap'ı ezebilsin -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR (ortak parça, ileride _Layout.cshtml) =====
+         navbar-expand-lg: büyük ekranda yan yana, telefonda hamburger menü -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-shelf sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+            <!-- hamburger butonu: Bootstrap 5'te data-bs-* (kitapta data-*) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <!-- ms-auto: menüyü sağa yasla (kitapta ml-auto) -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="books.html">Books</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="borrow.html">Borrow</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container py-4 py-md-5">
+            <!-- breadcrumb: kullanıcıya sayfanın yolunu gösterir -->
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="books.html">Books</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Frankenstein</li>
+                </ol>
+            </nav>
+
+            <!-- kapak + bilgiler: telefonda alt alta, md ve üstünde yan yana (5 + 7 sütun) -->
+            <div class="row g-4 g-lg-5 align-items-start">
+                <div class="col-md-5 text-center">
+                    <img src="images/cover-frankenstein.svg" class="detail-cover rounded-3 img-fluid"
+                         alt="Book cover of Frankenstein by Mary Shelley">
+                </div>
+                <div class="col-md-7">
+                    <span class="badge bg-shelf-soft">Gothic &amp; Horror</span>
+                    <span class="badge text-bg-success">Available</span>
+                    <h1 class="mt-2">Frankenstein</h1>
+                    <p class="lead text-muted">by Mary Shelley</p>
+                    <p>A young scientist, hungry to understand the secret of life, builds something he
+                        cannot control. What begins as an experiment soon becomes a story about
+                        ambition, responsibility and the price of curiosity.</p>
+                    <p>Written when its author was still a teenager, the novel invented much of what we
+                        now call science fiction, yet it reads like a quiet, atmospheric tale of storms,
+                        lonely landscapes and hard questions.</p>
+
+                    <!-- bilgi tablosu: table-sm ile sıkı satırlar -->
+                    <table class="table table-sm mb-4">
+                        <tbody>
+                            <tr><th scope="row">Author</th><td>Mary Shelley</td></tr>
+                            <tr><th scope="row">First published</th><td>1818</td></tr>
+                            <tr><th scope="row">Category</th><td>Gothic &amp; Horror</td></tr>
+                            <tr><th scope="row">Pages</th><td>280</td></tr>
+                            <tr><th scope="row">Language</th><td>English</td></tr>
+                            <tr><th scope="row">Shelf code</th><td>GH-09</td></tr>
+                            <tr><th scope="row">Status</th><td><span class="badge text-bg-success">Available</span></td></tr>
+                        </tbody>
+                    </table>
+
+                    <a href="borrow.html" class="btn btn-brass me-2 mb-2"><i class="bi bi-bookmark-plus"></i> Borrow this book</a>
+                    <a href="books.html" class="btn btn-outline-primary mb-2">Back to books</a>
+                </div>
+            </div>
+
+            <!-- accordion: başlığa tıklayınca bölüm açılır (data-bs-* ile, JS yazmadan).
+                 Yeşil rengi style.css'teki .accordion kuralından geliyor -->
+            <div class="accordion mt-5" id="detailAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseAuthor" aria-expanded="true" aria-controls="collapseAuthor">
+                            About the author
+                        </button>
+                    </h2>
+                    <div id="collapseAuthor" class="accordion-collapse collapse show" data-bs-parent="#detailAccordion">
+                        <div class="accordion-body">
+                            Mary Shelley (1797–1851) was an English writer born in London into a
+                            family of thinkers and authors. She began Frankenstein at the age of eighteen
+                            during a summer by Lake Geneva, and went on to write novels, stories and travel books.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseRules" aria-expanded="false" aria-controls="collapseRules">
+                            Borrowing rules
+                        </button>
+                    </h2>
+                    <div id="collapseRules" class="accordion-collapse collapse" data-bs-parent="#detailAccordion">
+                        <div class="accordion-body">
+                            Members can borrow up to 3 books at a time for 14 days, and each loan can be
+                            renewed once. We do not charge late fees, but we will send you a friendly
+                            reminder so the next reader does not have to wait too long.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseWhy" aria-expanded="false" aria-controls="collapseWhy">
+                            Why read it today?
+                        </button>
+                    </h2>
+                    <div id="collapseWhy" class="accordion-collapse collapse" data-bs-parent="#detailAccordion">
+                        <div class="accordion-body">
+                            Its questions feel surprisingly modern: what do inventors owe to what they
+                            create, and who is responsible when new technology goes wrong? It is also short,
+                            gripping and a good first step into classic literature.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- benzer kitaplar: index'teki kartlarla aynı biçim -->
+            <h2 class="h3 mt-5 mb-4">You may also like</h2>
+            <div class="row g-4">
+                    <div class="col-6 col-md-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-dracula.svg" class="card-img-top" alt="Book cover of Dracula by Bram Stoker">
+                            <div class="card-body">
+                                <span class="badge bg-shelf-soft">Gothic &amp; Horror</span>
+                                <h3 class="h6 card-title mt-2">Dracula</h3>
+                                <p class="card-text small text-muted">Bram Stoker · 1897</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-time-machine.svg" class="card-img-top" alt="Book cover of The Time Machine by H. G. Wells">
+                            <div class="card-body">
+                                <span class="badge bg-shelf-soft">Science Fiction</span>
+                                <h3 class="h6 card-title mt-2">The Time Machine</h3>
+                                <p class="card-text small text-muted">H. G. Wells · 1895</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-hound-of-baskervilles.svg" class="card-img-top" alt="Book cover of The Hound of the Baskervilles by Arthur Conan Doyle">
+                            <div class="card-body">
+                                <span class="badge bg-shelf-soft">Mystery</span>
+                                <h3 class="h6 card-title mt-2">The Hound of the Baskervilles</h3>
+                                <p class="card-text small text-muted">Arthur Conan Doyle · 1902</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-crime-and-punishment.svg" class="card-img-top" alt="Book cover of Crime and Punishment by Fyodor Dostoevsky">
+                            <div class="card-body">
+                                <span class="badge bg-shelf-soft">World Classics</span>
+                                <h3 class="h6 card-title mt-2">Crime and Punishment</h3>
+                                <p class="card-text small text-muted">Fyodor Dostoevsky · 1866</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER (ortak parça, ileride _Layout.cshtml) =====
+         3 sütun: telefonda alt alta, md ve üstünde yan yana -->
+    <footer class="site-footer pt-5 pb-3 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a class="h4 text-white" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+                    <p class="mt-2 mb-0">Your library, always in order. A small community library for curious readers.</p>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <h2 class="h6 text-white text-uppercase">Pages</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="borrow.html">Borrow</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                    <h2 class="h6 text-white text-uppercase">Visit us</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="bi bi-geo-alt"></i> 12 Library Street, Istanbul</li>
+                        <li><i class="bi bi-clock"></i> Mon–Sat, 09:00–19:00</li>
+                        <li><i class="bi bi-envelope"></i> <a href="mailto:hello@shelfwise.example">hello@shelfwise.example</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="small text-center mb-0">&copy; 2026 Shelfwise · Demo site. The library, its address and its members are fictional.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS: yalnızca hamburger menü vb. için (kendi JS'imiz yok) -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

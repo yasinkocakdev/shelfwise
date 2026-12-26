@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img">
+<title>Shelfwise icon: an open book on a green background</title>
+<rect width="64" height="64" rx="14" fill="#1f4e3d"/>
+<path d="M32 21C25 16 17 16 11 19V47C17 44 25 44 32 49Z" fill="#c8963e"/>
+<path d="M32 21C39 16 47 16 53 19V47C47 44 39 44 32 49Z" fill="#e3b565"/>
+<path d="M32 21V49" stroke="#1f4e3d" stroke-width="2"/>
+<path d="M16 25Q23 23 28 26M16 31Q23 29 28 32M36 26Q41 23 48 25M36 32Q41 29 48 31" fill="none" stroke="#1f4e3d" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

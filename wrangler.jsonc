@@ -1,0 +1,13 @@
+// Cloudflare Workers settings. There is no server code: only the static files in web/ are published.
+{
+    "name": "shelfwise",
+    "compatibility_date": "2026-12-17",
+    "workers_dev": true,
+    // Required by "wrangler preview", which Cloudflare runs for pull requests
+    "previews": {},
+    "assets": {
+        "directory": "./web",
+        // Unknown addresses show web/404.html
+        "not_found_handling": "404-page"
+    }
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Six shelves at Shelfwise: romance, adventure, science fiction, mystery, gothic horror and world classics.">
+    <title>Categories | Shelfwise</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <!-- Bootstrap ve ikonlar yerel dosyadan (internet linki yok) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+    <!-- bizim stil dosyamız en sonda: Bootstrap'ı ezebilsin -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR (ortak parça, ileride _Layout.cshtml) =====
+         navbar-expand-lg: büyük ekranda yan yana, telefonda hamburger menü -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-shelf sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+            <!-- hamburger butonu: Bootstrap 5'te data-bs-* (kitapta data-*) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <!-- ms-auto: menüyü sağa yasla (kitapta ml-auto) -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="books.html">Books</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="borrow.html">Borrow</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Categories</h1>
+                <p class="lead mb-0">Six shelves, one for every kind of reader.</p>
+            </div>
+        </section>
+
+        <!-- kategori kartları: telefonda 1, tablette 2, masaüstünde 3 sütun
+             her kartın id'si var: books.html'deki kısayollar buraya (#romance vb.) atlar -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 book-card" id="romance">
+                            <div class="card-body">
+                                <span class="feature-icon mb-3"><i class="bi bi-heart"></i></span>
+                                <h2 class="h4">Romance</h2>
+                                <p class="text-muted">Sharp wit, social rules and hearts that refuse to follow them. Two novels about love in a changing world.</p>
+                                <ul class="list-unstyled mb-0">
+                                <li><a href="book-detail.html">Pride and Prejudice</a> <span class="text-muted small">(1813)</span></li>
+                                <li><a href="book-detail.html">Jane Eyre</a> <span class="text-muted small">(1847)</span></li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0 text-end">
+                                <span class="badge bg-shelf-soft">2 books</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 book-card" id="adventure">
+                            <div class="card-body">
+                                <span class="feature-icon mb-3"><i class="bi bi-compass"></i></span>
+                                <h2 class="h4">Adventure</h2>
+                                <p class="text-muted">Wild seas, hidden treasure and long journeys. Perfect for readers who like to travel from an armchair.</p>
+                                <ul class="list-unstyled mb-0">
+                                <li><a href="book-detail.html">Moby-Dick</a> <span class="text-muted small">(1851)</span></li>
+                                <li><a href="book-detail.html">Treasure Island</a> <span class="text-muted small">(1883)</span></li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0 text-end">
+                                <span class="badge bg-shelf-soft">2 books</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 book-card" id="science-fiction">
+                            <div class="card-body">
+                                <span class="feature-icon mb-3"><i class="bi bi-rocket-takeoff"></i></span>
+                                <h2 class="h4">Science Fiction</h2>
+                                <p class="text-muted">The future, as imagined more than a century ago. Time travel and invasion from another planet.</p>
+                                <ul class="list-unstyled mb-0">
+                                <li><a href="book-detail.html">The Time Machine</a> <span class="text-muted small">(1895)</span></li>
+                                <li><a href="book-detail.html">The War of the Worlds</a> <span class="text-muted small">(1898)</span></li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0 text-end">
+                                <span class="badge bg-shelf-soft">2 books</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 book-card" id="mystery">
+                            <div class="card-body">
+                                <span class="feature-icon mb-3"><i class="bi bi-search"></i></span>
+                                <h2 class="h4">Mystery</h2>
+                                <p class="text-muted">Clues, suspects and one famously sharp detective. Read slowly and try to solve it before the last page.</p>
+                                <ul class="list-unstyled mb-0">
+                                <li><a href="book-detail.html">The Adventures of Sherlock Holmes</a> <span class="text-muted small">(1892)</span></li>
+                                <li><a href="book-detail.html">The Hound of the Baskervilles</a> <span class="text-muted small">(1902)</span></li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0 text-end">
+                                <span class="badge bg-shelf-soft">2 books</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 book-card" id="gothic-horror">
+                            <div class="card-body">
+                                <span class="feature-icon mb-3"><i class="bi bi-moon-stars"></i></span>
+                                <h2 class="h4">Gothic &amp; Horror</h2>
+                                <p class="text-muted">Dark castles, stormy nights and monsters with a lot to say. Two classics that still give shivers.</p>
+                                <ul class="list-unstyled mb-0">
+                                <li><a href="book-detail.html">Frankenstein</a> <span class="text-muted small">(1818)</span></li>
+                                <li><a href="book-detail.html">Dracula</a> <span class="text-muted small">(1897)</span></li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0 text-end">
+                                <span class="badge bg-shelf-soft">2 books</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card h-100 book-card" id="world-classics">
+                            <div class="card-body">
+                                <span class="feature-icon mb-3"><i class="bi bi-globe-americas"></i></span>
+                                <h2 class="h4">World Classics</h2>
+                                <p class="text-muted">Great stories from Russia and Spain that shaped modern fiction. Big books with big ideas.</p>
+                                <ul class="list-unstyled mb-0">
+                                <li><a href="book-detail.html">Crime and Punishment</a> <span class="text-muted small">(1866)</span></li>
+                                <li><a href="book-detail.html">Don Quixote</a> <span class="text-muted small">(1605)</span></li>
+                                </ul>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0 text-end">
+                                <span class="badge bg-shelf-soft">2 books</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- tablo: table-responsive ile dar ekranda yana kaydırılır, taşma olmaz -->
+        <section class="pb-5">
+            <div class="container">
+                <h2 class="mb-4">All books at a glance</h2>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <caption class="caption-top">12 books in 6 categories</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Title</th>
+                                <th scope="col">Author</th>
+                                <th scope="col">Year</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><a href="book-detail.html">Pride and Prejudice</a></td>
+                                <td>Jane Austen</td>
+                                <td>1813</td>
+                                <td>Romance</td>
+                                <td><span class="badge text-bg-success">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><a href="book-detail.html">Jane Eyre</a></td>
+                                <td>Charlotte Brontë</td>
+                                <td>1847</td>
+                                <td>Romance</td>
+                                <td><span class="badge text-bg-secondary">On loan</span></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><a href="book-detail.html">Moby-Dick</a></td>
+                                <td>Herman Melville</td>
+                                <td>1851</td>
+                                <td>Adventure</td>
+                                <td><span class="badge text-bg-success">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td><a href="book-detail.html">Treasure Island</a></td>
+                                <td>Robert Louis Stevenson</td>
+                                <td>1883</td>
+                                <td>Adventure</td>
+                                <td><span class="badge text-bg-success">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td><a href="book-detail.html">The Time Machine</a></td>
+                                <td>H. G. Wells</td>
+                                <td>1895</td>
+                                <td>Science Fiction</td>
+                                <td><span class="badge text-bg-success">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td><a href="book-detail.html">The War of the Worlds</a></td>
+                                <td>H. G. Wells</td>
+                                <td>1898</td>
+                                <td>Science Fiction</td>
+                                <td><span class="badge text-bg-secondary">On loan</span></td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td><a href="book-detail.html">The Adventures of Sherlock Holmes</a></td>
+                                <td>Arthur Conan Doyle</td>
+                                <td>1892</td>
+                                <td>Mystery</td>
+                                <td><span class="badge text-bg-success">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td><a href="book-detail.html">The Hound of the Baskervilles</a></td>
+                                <td>Arthur Conan Doyle</td>
+                                <td>1902</td>
+                                <td>Mystery</td>
+                                <td><span class="badge text-bg-success">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td><a href="book-detail.html">Frankenstein</a></td>
+                                <td>Mary Shelley</td>
+                                <td>1818</td>
+                                <td>Gothic &amp; Horror</td>
+                                <td><span class="badge text-bg-success">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td><a href="book-detail.html">Dracula</a></td>
+                                <td>Bram Stoker</td>
+                                <td>1897</td>
+                                <td>Gothic &amp; Horror</td>
+                                <td><span class="badge text-bg-success">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td><a href="book-detail.html">Crime and Punishment</a></td>
+                                <td>Fyodor Dostoevsky</td>
+                                <td>1866</td>
+                                <td>World Classics</td>
+                                <td><span class="badge text-bg-secondary">On loan</span></td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td><a href="book-detail.html">Don Quixote</a></td>
+                                <td>Miguel de Cervantes</td>
+                                <td>1605</td>
+                                <td>World Classics</td>
+                                <td><span class="badge text-bg-success">Available</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (ortak parça, ileride _Layout.cshtml) =====
+         3 sütun: telefonda alt alta, md ve üstünde yan yana -->
+    <footer class="site-footer pt-5 pb-3 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a class="h4 text-white" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+                    <p class="mt-2 mb-0">Your library, always in order. A small community library for curious readers.</p>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <h2 class="h6 text-white text-uppercase">Pages</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="borrow.html">Borrow</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                    <h2 class="h6 text-white text-uppercase">Visit us</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="bi bi-geo-alt"></i> 12 Library Street, Istanbul</li>
+                        <li><i class="bi bi-clock"></i> Mon–Sat, 09:00–19:00</li>
+                        <li><i class="bi bi-envelope"></i> <a href="mailto:hello@shelfwise.example">hello@shelfwise.example</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="small text-center mb-0">&copy; 2026 Shelfwise · Demo site. The library, its address and its members are fictional.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS: yalnızca hamburger menü vb. için (kendi JS'imiz yok) -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

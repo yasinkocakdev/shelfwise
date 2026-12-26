@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img">
+<title>Book cover for The Hound of the Baskervilles by Arthur Conan Doyle, Mystery</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a4030"/><stop offset="1" stop-color="#241810"/></linearGradient></defs>
+<rect width="400" height="600" fill="url(#bg)"/>
+<rect x="42" y="24" width="336" height="552" fill="none" stroke="#c8963e" stroke-width="2.5"/>
+<rect x="50" y="32" width="320" height="536" fill="none" stroke="#c8963e" stroke-width=".8" stroke-opacity=".6"/>
+<circle cx="190" cy="165" r="62" fill="#e0bd92" fill-opacity=".15" stroke="#e0bd92" stroke-width="12"/><path d="M236 211L292 267" stroke="#e0bd92" stroke-width="20" stroke-linecap="round"/><path d="M150 135A50 50 0 0 1 185 112" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><g fill="#e0bd92"><ellipse cx="190" cy="180" rx="22" ry="17"/><ellipse cx="160" cy="148" rx="7" ry="9"/><ellipse cx="178" cy="134" rx="7" ry="9"/><ellipse cx="202" cy="134" rx="7" ry="9"/><ellipse cx="220" cy="148" rx="7" ry="9"/></g>
+<path d="M120 326H196M224 326H300" stroke="#c8963e" stroke-width="1.5"/><path d="M210 319l7 7-7 7-7-7Z" fill="#c8963e"/>
+<g font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="#faf7f0"><text x="210" y="383" text-anchor="middle" font-size="37">The Hound</text><text x="210" y="423" text-anchor="middle" font-size="37">of the</text><text x="210" y="463" text-anchor="middle" font-size="37">Baskervilles</text></g>
+<path d="M150 487H270" stroke="#c8963e" stroke-width="1" stroke-opacity=".7"/>
+<text x="210" y="513" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="19" fill="#ecc780">Arthur Conan Doyle</text>
+<text x="210" y="556" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="4" fill="#c8963e">SHELFWISE</text>
+<rect width="24" height="600" fill="#000" fill-opacity=".38"/><rect x="24" width="2" height="600" fill="#fff" fill-opacity=".12"/>
+</svg>

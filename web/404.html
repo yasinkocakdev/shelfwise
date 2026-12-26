@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The page you are looking for could not be found.">
+    <meta name="robots" content="noindex">
+    <title>Page not found | Shelfwise</title>
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <!-- Bootstrap ve ikonlar yerel dosyadan (internet linki yok) -->
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/bootstrap-icons.min.css">
+    <!-- bizim stil dosyamız en sonda: Bootstrap'ı ezebilsin -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR (ortak parça, ileride _Layout.cshtml) =====
+         navbar-expand-lg: büyük ekranda yan yana, telefonda hamburger menü -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-shelf sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+            <!-- hamburger butonu: Bootstrap 5'te data-bs-* (kitapta data-*) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <!-- ms-auto: menüyü sağa yasla (kitapta ml-auto) -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/books.html">Books</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/borrow.html">Borrow</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Bulunamayan her adreste Cloudflare bu sayfayı gösterir
+             (wrangler.jsonc: not_found_handling "404-page").
+             Linkler göreli (index.html); /yanlis-sayfa gibi kök adreslerde sorunsuz çalışır,
+             /a/b/c gibi derin bir adreste CSS yüklenmeyebilir (bilinen sınır). -->
+        <section class="py-5 text-center">
+            <div class="container py-5">
+                <i class="bi bi-journal-x display-1 text-brass"></i>
+                <h1 class="display-3 fw-bold mt-3">404</h1>
+                <p class="lead">This page seems to be checked out.</p>
+                <p class="text-muted mb-4">The page you are looking for does not exist or has been moved.</p>
+                <a href="/index.html" class="btn btn-primary btn-lg me-2 mb-2"><i class="bi bi-house"></i> Back to home</a>
+                <a href="/books.html" class="btn btn-outline-primary btn-lg mb-2">Browse books</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (ortak parça, ileride _Layout.cshtml) =====
+         3 sütun: telefonda alt alta, md ve üstünde yan yana -->
+    <footer class="site-footer pt-5 pb-3 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a class="h4 text-white" href="/index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+                    <p class="mt-2 mb-0">Your library, always in order. A small community library for curious readers.</p>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <h2 class="h6 text-white text-uppercase">Pages</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="/books.html">Books</a></li>
+                        <li><a href="/categories.html">Categories</a></li>
+                        <li><a href="/borrow.html">Borrow</a></li>
+                        <li><a href="/about.html">About</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                    <h2 class="h6 text-white text-uppercase">Visit us</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="bi bi-geo-alt"></i> 12 Library Street, Istanbul</li>
+                        <li><i class="bi bi-clock"></i> Mon–Sat, 09:00–19:00</li>
+                        <li><i class="bi bi-envelope"></i> <a href="mailto:hello@shelfwise.example">hello@shelfwise.example</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="small text-center mb-0">&copy; 2026 Shelfwise · Demo site. The library, its address and its members are fictional.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS: yalnızca hamburger menü vb. için (kendi JS'imiz yok) -->
+    <script src="/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

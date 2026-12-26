@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn the story of Shelfwise, our values, opening hours and answers to common questions.">
+    <title>About | Shelfwise</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <!-- Bootstrap ve ikonlar yerel dosyadan (internet linki yok) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+    <!-- bizim stil dosyamız en sonda: Bootstrap'ı ezebilsin -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR (ortak parça, ileride _Layout.cshtml) =====
+         navbar-expand-lg: büyük ekranda yan yana, telefonda hamburger menü -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-shelf sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+            <!-- hamburger butonu: Bootstrap 5'te data-bs-* (kitapta data-*) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <!-- ms-auto: menüyü sağa yasla (kitapta ml-auto) -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="books.html">Books</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="borrow.html">Borrow</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ===== SAYFA BAŞLIĞI ===== -->
+        <section class="page-header">
+            <div class="container">
+                <h1>About Shelfwise</h1>
+                <p class="lead mb-0">A small library with a big love for stories.</p>
+            </div>
+        </section>
+
+        <!-- ===== HİKAYEMİZ: resim + metin, telefonda alt alta ===== -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6">
+                        <img src="images/about-reading-room.svg" class="img-fluid rounded-4 shadow"
+                             alt="Illustration of a cozy reading room with armchairs and bookshelves">
+                    </div>
+                    <div class="col-lg-6">
+                        <h2>Our story</h2>
+                        <p>Shelfwise began as a school project: a small community library run by a few
+                            students who wanted a quiet place to share the books they loved.</p>
+                        <p class="mb-0">The idea was simple. Keep every shelf in order, so anyone can find
+                            a book in seconds, see whether it is on the shelf, and take it home for two weeks.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== İSTATİSTİKLER: telefonda 2x2, md ve üstünde 4 sütun ===== -->
+        <div class="bg-white py-5">
+            <div class="container">
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-3">
+                        <div class="display-5 fw-bold text-brass">12</div>
+                        <div class="text-muted">Books</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="display-5 fw-bold text-brass">6</div>
+                        <div class="text-muted">Categories</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="display-5 fw-bold text-brass">14</div>
+                        <div class="text-muted">Days loan</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="display-5 fw-bold text-brass">0</div>
+                        <div class="text-muted">Membership fee</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== DEĞERLERİMİZ: 3 kart, telefonda tek sütun ===== -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">What we believe</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm text-center p-4">
+                            <div><span class="feature-icon mb-3"><i class="bi bi-universal-access"></i></span></div>
+                            <h3 class="h5">Reading for everyone</h3>
+                            <p class="text-muted mb-0">Membership is free and every reader is welcome, whatever their age or level.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm text-center p-4">
+                            <div><span class="feature-icon mb-3"><i class="bi bi-bookshelf"></i></span></div>
+                            <h3 class="h5">Order on every shelf</h3>
+                            <p class="text-muted mb-0">A tidy shelf means less searching and more reading.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm text-center p-4">
+                            <div><span class="feature-icon mb-3"><i class="bi bi-people"></i></span></div>
+                            <h3 class="h5">Community first</h3>
+                            <p class="text-muted mb-0">We are run by readers, and we grow with every suggestion we receive.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ÇALIŞMA SAATLERİ: table-responsive dar ekranda yana kaydırır ===== -->
+        <section class="bg-white py-5">
+            <div class="container">
+                <h2 class="mb-4">Opening hours</h2>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-0">
+                        <caption>Shelfwise opening hours</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Day</th>
+                                <th scope="col">Hours</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Monday–Friday</th>
+                                <td>09:00–19:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Saturday</th>
+                                <td>09:00–19:00</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Sunday</th>
+                                <td>Closed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SSS: accordion (kitapta data-toggle, bizde data-bs-toggle) ===== -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="mb-4">Frequently asked questions</h2>
+                <div class="accordion" id="faqList">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">How do I become a member?</button>
+                        </h3>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqList">
+                            <div class="accordion-body">Membership is free. Fill in the borrowing form with your name and contact details and we will create your library card at the desk.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">How long can I keep a book?</button>
+                        </h3>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                            <div class="accordion-body">You can keep a book for 14 days and renew it once. You can borrow up to three books at a time.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Can I suggest a book?</button>
+                        </h3>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqList">
+                            <div class="accordion-body">Yes, we would love that. Send us the title through the <a href="contact.html">contact page</a> and choose "Book request" as the subject.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (ortak parça, ileride _Layout.cshtml) =====
+         3 sütun: telefonda alt alta, md ve üstünde yan yana -->
+    <footer class="site-footer pt-5 pb-3 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a class="h4 text-white" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+                    <p class="mt-2 mb-0">Your library, always in order. A small community library for curious readers.</p>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <h2 class="h6 text-white text-uppercase">Pages</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="borrow.html">Borrow</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                    <h2 class="h6 text-white text-uppercase">Visit us</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="bi bi-geo-alt"></i> 12 Library Street, Istanbul</li>
+                        <li><i class="bi bi-clock"></i> Mon–Sat, 09:00–19:00</li>
+                        <li><i class="bi bi-envelope"></i> <a href="mailto:hello@shelfwise.example">hello@shelfwise.example</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="small text-center mb-0">&copy; 2026 Shelfwise · Demo site. The library, its address and its members are fictional.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS: yalnızca hamburger menü vb. için (kendi JS'imiz yok) -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

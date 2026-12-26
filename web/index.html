@@ -3,16 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shelfwise</title>
+    <meta name="description" content="Shelfwise is a small community library. Browse books, explore categories and borrow online.">
+    <title>Shelfwise | Your library, always in order</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <!-- Bootstrap ve ikonlar yerel dosyadan (internet linki yok) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+    <!-- bizim stil dosyamız en sonda: Bootstrap'ı ezebilsin -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Shelfwise</h1>
-    <p><em>Your personal library, always in order.</em></p>
-    <h2>About</h2>
-    <p>Shelfwise helps you <strong>keep track</strong> of the books you own
-        and the books you want to read. Add a book in seconds and find it
-        again in <strong>one click</strong>.</p>
-        <h2>Features</h2>
-        <p>Book list · Add a book · AI book suggestions</p>
+
+    <!-- ===== NAVBAR (ortak parça, ileride _Layout.cshtml) =====
+         navbar-expand-lg: büyük ekranda yan yana, telefonda hamburger menü -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-shelf sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+            <!-- hamburger butonu: Bootstrap 5'te data-bs-* (kitapta data-*) -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <!-- ms-auto: menüyü sağa yasla (kitapta ml-auto) -->
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="books.html">Books</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="borrow.html">Borrow</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ===== HERO: telefonda alt alta, lg ve üstünde yan yana ===== -->
+        <section class="hero">
+            <div class="container">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-6">
+                        <h1 class="fw-bold">Your library, <span class="text-brass">always in order.</span></h1>
+                        <p class="lead my-4">Shelfwise helps you <strong>keep track</strong> of the books
+                            on our shelves and the books you want to read. Find a book and borrow it
+                            in <strong>one click</strong>.</p>
+                        <a href="books.html" class="btn btn-primary btn-lg me-2 mb-2"><i class="bi bi-search"></i> Browse books</a>
+                        <a href="borrow.html" class="btn btn-outline-primary btn-lg mb-2">Borrow a book</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <!-- img-fluid: resim kutusundan taşmaz, ekranla küçülür -->
+                        <img src="images/hero-library.svg" class="img-fluid rounded-4 shadow"
+                             alt="Illustration of wooden library shelves filled with colorful books">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ÖZELLİKLER: 3 sütun, telefonda tek sütun ===== -->
+        <section class="py-5 bg-white">
+            <div class="container">
+                <h2 class="text-center mb-5">Why Shelfwise?</h2>
+                <div class="row g-4 text-center">
+                    <div class="col-md-4">
+                        <span class="feature-icon mb-3"><i class="bi bi-collection"></i></span>
+                        <h3 class="h5">A curated collection</h3>
+                        <p class="text-muted">Timeless classics in six categories, from mystery to science fiction.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="feature-icon mb-3"><i class="bi bi-calendar-check"></i></span>
+                        <h3 class="h5">Easy borrowing</h3>
+                        <p class="text-muted">Fill in one short form and pick up your book the next day.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <span class="feature-icon mb-3"><i class="bi bi-people"></i></span>
+                        <h3 class="h5">Free for members</h3>
+                        <p class="text-muted">Membership is free. Borrow up to three books for 14 days.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ÖNE ÇIKAN KİTAPLAR: card + grid =====
+             col-6: telefonda 2, col-md-3: tablet ve üstünde 4 kart yan yana -->
+        <section class="py-5">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-end mb-4">
+                    <h2 class="mb-0">Featured books</h2>
+                    <a href="books.html" class="text-decoration-none">See all <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="row g-4">
+                    <div class="col-6 col-md-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-frankenstein.svg" class="card-img-top" alt="Book cover of Frankenstein by Mary Shelley">
+                            <div class="card-body">
+                                <span class="badge bg-shelf-soft">Gothic &amp; Horror</span>
+                                <h3 class="h6 card-title mt-2">Frankenstein</h3>
+                                <p class="card-text small text-muted">Mary Shelley · 1818</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-pride-and-prejudice.svg" class="card-img-top" alt="Book cover of Pride and Prejudice by Jane Austen">
+                            <div class="card-body">
+                                <span class="badge bg-shelf-soft">Romance</span>
+                                <h3 class="h6 card-title mt-2">Pride and Prejudice</h3>
+                                <p class="card-text small text-muted">Jane Austen · 1813</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-time-machine.svg" class="card-img-top" alt="Book cover of The Time Machine by H. G. Wells">
+                            <div class="card-body">
+                                <span class="badge bg-shelf-soft">Science Fiction</span>
+                                <h3 class="h6 card-title mt-2">The Time Machine</h3>
+                                <p class="card-text small text-muted">H. G. Wells · 1895</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card h-100 book-card">
+                            <img src="images/cover-sherlock-holmes.svg" class="card-img-top" alt="Book cover of The Adventures of Sherlock Holmes by Arthur Conan Doyle">
+                            <div class="card-body">
+                                <span class="badge bg-shelf-soft">Mystery</span>
+                                <h3 class="h6 card-title mt-2">The Adventures of Sherlock Holmes</h3>
+                                <p class="card-text small text-muted">Arthur Conan Doyle · 1892</p>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="book-detail.html" class="btn btn-outline-primary btn-sm w-100">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ÇAĞRI ŞERİDİ (kitaptaki jumbotron yerine: Bootstrap 5'te jumbotron yok) ===== -->
+        <section class="py-5">
+            <div class="container">
+                <div class="bg-shelf text-white p-4 p-md-5 rounded-4 text-center">
+                    <h2>Ready for your next book?</h2>
+                    <p class="lead mb-4">Pick a title, fill in the form and it is waiting for you at the desk.</p>
+                    <a href="borrow.html" class="btn btn-brass btn-lg"><i class="bi bi-bookmark-plus"></i> Borrow now</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER (ortak parça, ileride _Layout.cshtml) =====
+         3 sütun: telefonda alt alta, md ve üstünde yan yana -->
+    <footer class="site-footer pt-5 pb-3 mt-auto">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-5">
+                    <a class="h4 text-white" href="index.html"><i class="bi bi-book-half text-brass"></i> Shelfwise</a>
+                    <p class="mt-2 mb-0">Your library, always in order. A small community library for curious readers.</p>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <h2 class="h6 text-white text-uppercase">Pages</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a href="books.html">Books</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="borrow.html">Borrow</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-sm-6 col-md-4">
+                    <h2 class="h6 text-white text-uppercase">Visit us</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><i class="bi bi-geo-alt"></i> 12 Library Street, Istanbul</li>
+                        <li><i class="bi bi-clock"></i> Mon–Sat, 09:00–19:00</li>
+                        <li><i class="bi bi-envelope"></i> <a href="mailto:hello@shelfwise.example">hello@shelfwise.example</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="small text-center mb-0">&copy; 2026 Shelfwise · Demo site. The library, its address and its members are fictional.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS: yalnızca hamburger menü vb. için (kendi JS'imiz yok) -->
+    <script src="js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
